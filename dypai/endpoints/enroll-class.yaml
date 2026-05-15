@@ -1,0 +1,23 @@
+name: enroll-class
+method: POST
+description: Enroll a member in a class
+input:
+  type: object
+  required:
+    - member_id
+    - class_id
+  properties:
+    member_id:
+      type: string
+    class_id:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: go
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/enroll-class.sql

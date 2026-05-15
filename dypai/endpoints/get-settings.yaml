@@ -1,0 +1,13 @@
+name: get-settings
+method: GET
+description: Get gym settings row
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: data
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/get-settings.sql

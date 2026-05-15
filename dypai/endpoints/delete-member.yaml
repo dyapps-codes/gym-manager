@@ -1,0 +1,20 @@
+name: delete-member
+method: DELETE
+description: Soft-delete a member by ID
+input:
+  type: object
+  required:
+    - id
+  properties:
+    id:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: delete
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/delete-member.sql

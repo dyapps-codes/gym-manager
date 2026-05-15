@@ -1,0 +1,31 @@
+name: renew-membership
+method: POST
+description: Renew membership and record payment
+input:
+  type: object
+  required:
+    - member_id
+    - plan
+    - months
+    - amount
+  properties:
+    member_id:
+      type: string
+    plan:
+      type: string
+    months:
+      type: integer
+    amount:
+      type: number
+    notes:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: go
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/renew-membership.sql

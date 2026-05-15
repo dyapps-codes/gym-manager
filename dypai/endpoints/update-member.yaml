@@ -1,0 +1,32 @@
+name: update-member
+method: PUT
+description: Update an existing member
+input:
+  type: object
+  required:
+    - id
+  properties:
+    id:
+      type: string
+    name:
+      type: string
+    email:
+      type: string
+    phone:
+      type: string
+    plan:
+      type: string
+    start_date:
+      type: string
+    notes:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: update
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/update-member.sql

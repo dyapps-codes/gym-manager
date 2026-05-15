@@ -1,0 +1,28 @@
+name: get-checkins-today
+method: GET
+description: Today check-ins with rolling stats
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: stats
+      type: dypai_database
+      operation: query
+      query_file: sql/get-checkins-stats.sql
+    - id: checkins
+      type: dypai_database
+      operation: query
+      query_file: sql/get-checkins-list.sql
+    - id: resp
+      type: logic
+      return: true
+      response:
+        stats: ${nodes.stats[0]}
+        checkins: ${nodes.checkins}
+      operation: return_response
+  edges:
+    - from: stats
+      to: checkins
+    - from: checkins
+      to: resp

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dypai": {
+      "type": "http",
+      "url": "https://mcp.dypai.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer dypai_mcp_0znD6dXGAGFxkJo2tcANk9NCjAU4v0zee0wv1_tzib4"
+      }
+    }
+  }
+}

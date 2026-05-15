@@ -1,0 +1,46 @@
+name: list-payments
+method: GET
+description: List payments with stats, filters, pagination
+input:
+  type: object
+  properties:
+    search:
+      type: string
+    plan:
+      type: string
+    limit:
+      type: integer
+    offset:
+      type: integer
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: stats
+      type: dypai_database
+      operation: query
+      query_file: sql/list-payments-stats.sql
+    - id: payments
+      type: dypai_database
+      operation: query
+      query_file: sql/list-payments-data.sql
+    - id: count
+      type: dypai_database
+      operation: query
+      query_file: sql/list-payments-count.sql
+    - id: resp
+      type: logic
+      return: true
+      response:
+        stats: ${nodes.stats[0]}
+        total: ${nodes.count[0].total}
+        payments: ${nodes.payments}
+      operation: return_response
+  edges:
+    - from: stats
+      to: payments
+    - from: payments
+      to: count
+    - from: count
+      to: resp

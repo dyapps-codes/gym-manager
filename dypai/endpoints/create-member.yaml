@@ -1,0 +1,31 @@
+name: create-member
+method: POST
+description: Create a new gym member
+input:
+  type: object
+  required:
+    - name
+    - email
+  properties:
+    name:
+      type: string
+    email:
+      type: string
+    phone:
+      type: string
+    plan:
+      type: string
+    start_date:
+      type: string
+    notes:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: insert
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/create-member.sql

@@ -1,0 +1,15 @@
+name: test
+method: GET
+allowed_roles:
+  - authenticated
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: ok
+      type: logic
+      return: true
+      response:
+        ok: true
+      operation: return_response

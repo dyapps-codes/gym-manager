@@ -1,0 +1,37 @@
+name: list-members
+method: GET
+description: List members with pagination and search
+input:
+  type: object
+  properties:
+    search:
+      type: string
+    page:
+      type: integer
+    pageSize:
+      type: integer
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: count
+      type: dypai_database
+      operation: query
+      query_file: sql/list-members-count.sql
+    - id: data
+      type: dypai_database
+      operation: query
+      query_file: sql/list-members-data.sql
+    - id: resp
+      type: logic
+      return: true
+      response:
+        total: ${nodes.count[0].total}
+        members: ${nodes.data}
+      operation: return_response
+  edges:
+    - from: count
+      to: data
+    - from: data
+      to: resp

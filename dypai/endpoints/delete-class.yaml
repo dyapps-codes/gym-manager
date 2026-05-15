@@ -1,0 +1,20 @@
+name: delete-class
+method: DELETE
+description: Delete a class and its enrollments
+input:
+  type: object
+  required:
+    - id
+  properties:
+    id:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: delete
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/delete-class.sql

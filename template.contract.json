@@ -1,0 +1,382 @@
+{
+  "contract_version": "1",
+  "slug": "gym-manager",
+  "version": "1.0.0",
+  "name": "Gym Manager",
+  "short_description": "Plantilla completa para gimnasios, boxes y estudios fitness: landing pública editorial + panel admin para miembros, clases, check-ins y pagos.",
+  "long_description": "Vertical mixed (público + privado) pensada para gimnasios boutique, CrossFit boxes, estudios de yoga/HIIT y centros fitness. Trae una landing pública con estética editorial brutalist (cream + bold red + electric lime, big display type, brutal shadows) con secciones específicas del sector (planes, clases, entrenadores, testimonios reales con progresos), y un panel privado completo para administrar miembros (con histórico de check-ins, clases y pagos), gestión de clases con inscripciones, control de accesos diarios, renovaciones de membresía y configuración. Stack: Vite + React + TypeScript + Tailwind 3.4 con paleta cream + primary red + lime accent, shadcn/ui, react-router-dom, lucide-react, recharts. Backend completo: 6 tablas (members, classes, class_enrollments, check_ins, payments, gym_settings) y 22 endpoints (CRUD + check-in flow + renovaciones + dashboard).",
+  "status": "staging",
+  "template_type": "vertical",
+  "maturity": "stable",
+  "quality_score": 0.92,
+  "source": {
+    "kind": "github",
+    "repo": "dyapps-codes/gym-manager",
+    "ref": "main",
+    "path": "",
+    "uri": "https://github.com/dyapps-codes/gym-manager"
+  },
+  "selection": {
+    "categories": ["vertical", "mixed-app", "fitness", "gym", "boutique-gym", "members-admin"],
+    "tags": ["vite", "react", "typescript", "tailwind", "shadcn", "landing", "admin", "gym", "fitness", "members", "classes", "checkins", "memberships", "boutique", "crossfit", "yoga", "hiit"],
+    "aliases": [
+      "gimnasio",
+      "gym",
+      "fitness center",
+      "crossfit box",
+      "estudio yoga",
+      "estudio pilates",
+      "estudio hiit",
+      "boutique gym",
+      "gestion gimnasio",
+      "miembros gimnasio",
+      "membresias gimnasio",
+      "clases fitness",
+      "control accesos gym",
+      "gym management",
+      "fitness app"
+    ],
+    "first_message_examples": [
+      "Quiero una app para mi gimnasio",
+      "Necesito un sistema para gestionar miembros y clases de fitness",
+      "Hazme una web para mi box de CrossFit con reservas de clases",
+      "App para mi gimnasio boutique con membresias y control de accesos",
+      "Sistema para mi estudio de yoga con clases y miembros",
+      "Necesito agenda de clases + ficha de miembro + pagos para mi gym",
+      "Plataforma para mi gimnasio con web publica y panel admin",
+      "Quiero web de gym con planes y panel para gestionar miembros"
+    ],
+    "negative_examples": [
+      "Una clinica medica con pacientes",
+      "Un restaurante con menus",
+      "Una academia con cursos online",
+      "Una barberia con reservas",
+      "Un CRM generico para empresa",
+      "Una tienda online"
+    ],
+    "use_case_keywords": {
+      "primary": ["gimnasio", "gym", "fitness", "crossfit", "miembros", "clases", "membresias", "check-in"],
+      "natural_language": ["gestionar miembros", "controlar accesos", "agenda de clases", "renovar membresia", "gimnasio online", "reservar clase fitness"],
+      "domains": ["fitness", "wellness", "deporte", "crossfit", "yoga", "pilates", "hiit", "boxeo"],
+      "actions": ["registrar miembro", "reservar clase", "hacer check-in", "renovar plan", "cobrar mensualidad", "ver progreso miembro"],
+      "anti": ["ecommerce", "restaurante", "clinica", "barberia", "academia", "portfolio"]
+    },
+    "industries": ["fitness", "boutique-gym", "crossfit", "yoga", "pilates", "personal-training"],
+    "use_cases": ["gym-management", "member-tracking", "class-scheduling", "checkin-control", "membership-renewal", "fitness-portal"],
+    "visual_styles": ["editorial-brutalist", "bold-fitness", "boutique-aesthetic"],
+    "best_for": [
+      "Gimnasios boutique con miembros, clases y check-ins diarios.",
+      "Boxes de CrossFit, estudios de yoga, pilates, HIIT y functional.",
+      "Centros que necesiten landing publica con planes + admin para miembros.",
+      "Productos donde la reserva de clases y el control de accesos son centrales."
+    ],
+    "not_for": [
+      "Apps no relacionadas con fitness o gestion de miembros recurrentes.",
+      "Cadenas grandes con sistemas POS complejos (esto es para gyms pequenos-medios).",
+      "Apps que solo necesitan landing publica sin gestion.",
+      "Apps de medicina deportiva con foco en pacientes (mejor clinic-manager)."
+    ]
+  },
+  "agent_decision_signals": {
+    "must_match_one_of": ["gimnasio", "gym", "fitness", "crossfit", "miembros", "clases fitness", "membresia", "box"],
+    "must_not_match": ["ecommerce", "restaurante", "clinica", "barberia", "academia"],
+    "ambiguous_signal_action": "prefer_only_if_user_mentions_gym_or_members",
+    "fallback_priority": "high",
+    "selection_hint": "Usar cuando el usuario describe un gimnasio, box, estudio fitness con miembros, clases y membresias. Si solo menciona reservas genericas, preferir template-reservas. Si es clinica, clinic-manager."
+  },
+  "access_profile": {
+    "app_visibility": "mixed",
+    "auth_scope": "admin_only",
+    "has_public_area": true,
+    "has_admin_area": true,
+    "root_requires_auth": false,
+    "home_path": "/",
+    "admin_path": "/admin",
+    "login_path": "/login",
+    "forgot_password_path": "/forgot-password",
+    "password_recovery_path": "/reset-password",
+    "notes": "Landing publica en /. Admin protegido bajo /admin/* (dashboard, members, classes, checkins, payments, settings)."
+  },
+  "routes": [
+    { "path": "/", "name": "Landing", "visibility": "public", "component": "src/pages/public/Home.tsx", "purpose": "Landing publica del gym: hero, marquee, planes, clases, entrenadores, testimonios, FAQ, CTA. Personalizable al negocio." },
+    { "path": "/login", "name": "Login", "visibility": "public", "component": "src/pages/auth/Login.tsx", "purpose": "Acceso al panel admin." },
+    { "path": "/forgot-password", "name": "Forgot password", "visibility": "public", "component": "src/pages/auth/ForgotPassword.tsx", "purpose": "Recuperacion de password." },
+    { "path": "/reset-password", "name": "Reset password", "visibility": "public", "component": "src/pages/auth/ResetPassword.tsx", "purpose": "Cambio de password." },
+    { "path": "/admin", "name": "Dashboard", "visibility": "private", "component": "src/pages/admin/Dashboard.tsx", "purpose": "Vista general: KPIs, miembros activos, check-ins de hoy, clases del dia, ingresos." },
+    { "path": "/admin/members", "name": "Members", "visibility": "private", "component": "src/pages/admin/Members.tsx", "purpose": "Listado y busqueda de miembros con filtros (activo/expirado, plan)." },
+    { "path": "/admin/members/:id", "name": "Member profile", "visibility": "private", "component": "src/pages/admin/MemberProfile.tsx", "purpose": "Ficha completa: datos, plan, historico check-ins, clases inscritas, pagos, renovacion." },
+    { "path": "/admin/classes", "name": "Classes", "visibility": "private", "component": "src/pages/admin/Classes.tsx", "purpose": "Gestion de clases: crear/editar/eliminar, inscripciones, horarios." },
+    { "path": "/admin/checkins", "name": "Check-ins", "visibility": "private", "component": "src/pages/admin/Checkins.tsx", "purpose": "Control de accesos diarios: registrar entradas, ver listado del dia." },
+    { "path": "/admin/payments", "name": "Payments", "visibility": "private", "component": "src/pages/admin/Payments.tsx", "purpose": "Historial de pagos y renovaciones, filtros por miembro y plan." },
+    { "path": "/admin/settings", "name": "Settings", "visibility": "private", "component": "src/pages/admin/Settings.tsx", "purpose": "Configuracion del gym: nombre, horarios, planes y precios." }
+  ],
+  "design_system": {
+    "color_space": "HSL",
+    "theme_file": "src/globals.css",
+    "tailwind_version": "3.4.x",
+    "fonts": {
+      "sans": "Geist (loaded via Google Fonts link in index.html)",
+      "display": "Geist (font-display utility for big editorial headings)",
+      "mono": "Geist Mono"
+    },
+    "palette": {
+      "intent": "editorial brutalist boutique gym (cream + bold red + electric lime)",
+      "primary": "354 78% 50% — bold red (energia, CTAs)",
+      "accent": "78 95% 55% — electric lime (highlights, badges)",
+      "background": "35 25% 96% — cream (calido editorial)",
+      "foreground": "0 0% 8% — near-black",
+      "light_mode": "default",
+      "dark_mode": "available via .dark class con primary y accent vivos"
+    },
+    "animations": [
+      "animate-entrance (hero, key surfaces)",
+      "animate-reveal-right (logos, brand marks)",
+      "animate-marquee (texto editorial infinito)",
+      "animate-fade-in (scroll-in / mount)",
+      "animate-scale-in (modals)",
+      "animate-slide-in-left (sidebar items)",
+      "animate-shimmer (skeleton loaders)"
+    ],
+    "easing": "cubic-bezier(0.19, 1, 0.22, 1) para entrance/reveal — usar para todo lo de marketing",
+    "shadows": ["shadow-soft", "shadow-medium", "shadow-strong", "shadow-brutal (6px 6px 0 negro)"],
+    "gradients": ["bg-gradient-bold (primary→accent split)", "bg-gradient-hero"],
+    "reusable_classes": [
+      { "class": "btn-hero", "purpose": "Primary red CTA con shadow-brutal y lift" },
+      { "class": "btn-accent", "purpose": "Lime accent CTA con shadow-brutal" },
+      { "class": "btn-outline-bold", "purpose": "Border-2 invert al hover" },
+      { "class": "section-bold", "purpose": "Background secondary (negro) para secciones contraste" },
+      { "class": "card-brutal", "purpose": "Border-2 + shadow-brutal + translate al hover" },
+      { "class": "num-badge", "purpose": "Numeros editoriales 7xl font-black para marcar secciones (01, 02...)" },
+      { "class": "hover-lift", "purpose": "Cards lift 4px + sombra al hover" }
+    ],
+    "guidance": "La estetica es editorial brutalist: borders 2px (no 1px), display type grande (5xl-8xl), uppercase tracking-tighter, shadow-brutal en piezas clave. NO suavizar la radicalidad — la marca tiene actitud. Para gyms mas zen/yoga puede bajarse contrast del foreground a 12% y suavizar shadow-brutal."
+  },
+  "frontend_contract": {
+    "framework": "vite-react",
+    "language": "typescript",
+    "router": "react-router-dom",
+    "styling": "tailwindcss 3.4 + shadcn/ui",
+    "icons": "lucide-react",
+    "charts": "recharts",
+    "state": ["React state", "DYPAI SDK queries"],
+    "sdk": {
+      "client_file": "src/lib/dypai.ts",
+      "import": "import { dypai } from '@/lib/dypai'",
+      "api_patterns": ["dypai.api.get('list-members')", "dypai.api.post('create-member', body)"],
+      "auth_patterns": ["useAuth()", "ProtectedRoute"]
+    },
+    "entrypoints": ["src/main.tsx", "src/App.tsx"],
+    "important_directories": [
+      "src/components/ui",
+      "src/components/landing",
+      "src/components/layout",
+      "src/pages/public",
+      "src/pages/admin",
+      "src/pages/auth",
+      "src/lib",
+      "dypai/endpoints",
+      "dypai/schema.sql"
+    ],
+    "landing_components": {
+      "compose_file": "src/pages/public/Home.tsx",
+      "sections": [
+        { "name": "Header", "file": "src/components/landing/Header.tsx", "purpose": "Navbar sticky border-b-2 con logo GYMPRO + nav uppercase + CTA Apuntate" },
+        { "name": "Hero", "file": "src/components/landing/Hero.tsx", "purpose": "TRAIN HARD / LIVE STRONG. Editorial 8xl con num-badge 01, stat block lateral, quote box rotada" },
+        { "name": "Marquee", "file": "src/components/landing/Marquee.tsx", "purpose": "Banda negra con texto infinito (TRAIN HARD, LIFT HEAVY, STAY HUMBLE...)" },
+        { "name": "Plans", "file": "src/components/landing/Plans.tsx", "purpose": "3 planes: Day pass, Monthly (featured con shadow-brutal), Annual. Num-badge 02" },
+        { "name": "Classes", "file": "src/components/landing/Classes.tsx", "purpose": "6 clases con icon + duracion + intensidad. Num-badge 03" },
+        { "name": "Trainers", "file": "src/components/landing/Trainers.tsx", "purpose": "4 entrenadores con card-brutal e initials grandes. Num-badge 04" },
+        { "name": "Testimonials", "file": "src/components/landing/Testimonials.tsx", "purpose": "3 testimonios reales con progreso (kg perdidos, sentadilla, maraton). Num-badge 05" },
+        { "name": "FAQ", "file": "src/components/landing/FAQ.tsx", "purpose": "Acordeon brutal con 6 preguntas (permanencia, prueba gratis, horarios, parking...). Num-badge 06" },
+        { "name": "CTA", "file": "src/components/landing/CTA.tsx", "purpose": "Cierre primary red con DEJA DE PENSARLO / EMPIEZA HOY (accent lime rotado)" },
+        { "name": "Footer", "file": "src/components/landing/Footer.tsx", "purpose": "Section-bold negra: contacto, horarios, social, legales" }
+      ],
+      "guidance": "Cada seccion es un componente independiente. Para editar 'el hero' o 'los planes', edita su archivo directo en src/components/landing/. Para reordenar, editar Home.tsx. Mantener los num-badges 01-06 consecutivos para coherencia editorial."
+    },
+    "safe_to_replace": [
+      "src/pages/public/Home.tsx",
+      "src/components/landing/*"
+    ],
+    "safe_to_extend": [
+      "src/App.tsx",
+      "src/components/layout/Sidebar.tsx"
+    ],
+    "preserve_unless_requested": [
+      "src/lib/dypai.ts",
+      "src/pages/auth/Login.tsx",
+      "src/pages/auth/ForgotPassword.tsx",
+      "src/pages/auth/ResetPassword.tsx",
+      "src/App.tsx ProtectedRoute structure"
+    ],
+    "expected_first_build_surface": {
+      "max_new_pages": 2,
+      "primary_files": ["src/pages/public/Home.tsx", "src/pages/admin/Dashboard.tsx"],
+      "guidance": "Adaptar la landing al negocio real (nombre gym, planes, clases reales, entrenadores) Y revisar que el Dashboard admin sigue funcional con los endpoints reales."
+    }
+  },
+  "backend_contract": {
+    "mode": "domain-backend-included",
+    "has_dypai_folder": true,
+    "built_in_capabilities": ["auth", "member-crud", "class-crud", "enrollment-flow", "checkin-control", "payment-tracking", "membership-renewal", "dashboard-stats"],
+    "endpoints": [
+      "create-member", "list-members", "get-member", "update-member", "delete-member", "search-members",
+      "create-class", "list-classes", "update-class", "delete-class",
+      "enroll-class", "unenroll-class",
+      "checkin-member", "get-checkins-today", "get-member-checkins",
+      "get-member-classes", "get-member-payments",
+      "renew-membership", "list-payments",
+      "get-dashboard", "get-settings", "update-settings"
+    ],
+    "workflows": [],
+    "guidance": [
+      "El backend YA cubre el flujo completo del gym. Reusar antes de crear endpoints nuevos.",
+      "Si el usuario pide algo no cubierto (instructores como entidad, asistencia avanzada, body metrics), crear endpoints adicionales.",
+      "Conectar UI con dypai.api.get/post; nunca fetch directo."
+    ]
+  },
+  "backend_reuse_contract": {
+    "existing_tables": ["members", "classes", "class_enrollments", "check_ins", "payments", "gym_settings"],
+    "existing_endpoints": [
+      "create-member", "list-members", "get-member", "update-member", "delete-member", "search-members",
+      "create-class", "list-classes", "update-class", "delete-class",
+      "enroll-class", "unenroll-class",
+      "checkin-member", "get-checkins-today", "get-member-checkins",
+      "get-member-classes", "get-member-payments",
+      "renew-membership", "list-payments",
+      "get-dashboard", "get-settings", "update-settings"
+    ],
+    "existing_workflows": [],
+    "platform_capabilities": ["auth"],
+    "must_reuse": [
+      "Auth del SDK DYPAI",
+      "ProtectedRoute para /admin/*",
+      "Endpoints CRUD ya creados (member + class + payment + checkin)",
+      "Tabla members, classes, check_ins y payments (no recrear)"
+    ],
+    "may_extend": [
+      "Anadir tablas: trainers (como entidad), body_metrics, workout_logs, equipment",
+      "Anadir endpoints para recordatorios SMS/email de clase o expiracion",
+      "Anadir endpoint para upload de foto de progreso del miembro",
+      "Anadir kit de pagos online (Stripe) si el gym cobra desde la web"
+    ],
+    "must_not_duplicate": [
+      "No crear endpoints de login/signup paralelos",
+      "No crear tabla users propia para auth",
+      "No recrear members/classes/payments si ya existen"
+    ]
+  },
+  "database_contract": {
+    "mode": "domain-schema-included",
+    "schema_path": "dypai/schema.sql",
+    "tables": [
+      { "name": "members", "purpose": "Miembros con datos personales, plan actual, fecha alta y expiracion" },
+      { "name": "classes", "purpose": "Clases programadas: tipo, instructor, dia, hora, capacidad" },
+      { "name": "class_enrollments", "purpose": "Inscripciones de miembros a clases concretas" },
+      { "name": "check_ins", "purpose": "Registro de accesos al gym por miembro y fecha" },
+      { "name": "payments", "purpose": "Pagos de mensualidades y renovaciones" },
+      { "name": "gym_settings", "purpose": "Configuracion global del gym (nombre, horarios, planes)" }
+    ],
+    "system_tables_used": ["system.users", "system.auth_config"],
+    "guidance": [
+      "Schema completo en dypai/schema.sql.",
+      "Usar user_id TEXT para columnas que enlazan con auth.user.id.",
+      "Mantener consistencia con los tipos existentes (member_id UUID, class_id UUID)."
+    ]
+  },
+  "media_plan": {
+    "should_generate_images": true,
+    "default_image_count": 2,
+    "max_image_count": 4,
+    "image_targets": ["hero gym (imagen principal con energia)", "imagen sala/equipamiento (about)", "foto entrenadores (opcional)"],
+    "guidance": "La landing brilla con texto editorial gigante, asi que las imagenes son opcionales pero potentes si se generan. Tonos contrasted: cuerpos en movimiento, hierro, sudor — fotos editoriales. Maximo 4 en primer build."
+  },
+  "default_first_screen": {
+    "page_public": "src/pages/public/Home.tsx",
+    "page_private": "src/pages/admin/Dashboard.tsx",
+    "shape_public": "landing con hero + marquee + planes + clases + entrenadores + testimonios + faq + CTA + footer",
+    "shape_private": "dashboard con KPIs miembros activos + check-ins hoy + clases proximas + ingresos del mes",
+    "data_strategy": "backend ya provisionado; admin lee endpoints reales; landing es estatica adaptada al negocio",
+    "interaction_public": "CTAs principales hacia anchor #join o tel:",
+    "interaction_private": "click en miembro abre ficha; click en clase abre detalle y permite inscribir"
+  },
+  "agent_brief": {
+    "already_included": [
+      "Landing publica completa con 10 secciones brutalist editoriales en src/components/landing/",
+      "Panel admin con Dashboard, Members, MemberProfile, Classes, Checkins, Payments, Settings",
+      "Backend completo: 6 tablas + 22 endpoints CRUD + check-in + renovaciones",
+      "Auth via SDK DYPAI (Login, ForgotPassword, ResetPassword con estetica brutal coherente)",
+      "AppLayout con sidebar adaptado a gym",
+      "Paleta cream + bold red + electric lime en src/globals.css",
+      "Geist fonts cargadas via Google Fonts en index.html",
+      "shadcn/ui basico (button, card, dialog, input, badge, separator)"
+    ],
+    "adaptation_steps": [
+      "Personalizar landing: nombre gym, planes reales con precios, clases del horario real, entrenadores reales, ubicacion, telefono.",
+      "Generar imagenes hero + entrenadores si el usuario quiere visual real.",
+      "Adaptar Dashboard a las metricas que el gym realmente quiere ver.",
+      "Customizar tabla Members con campos del dominio (objetivos, lesiones, talla) si aplica.",
+      "Si el gym cobra online desde la web, anadir kit Stripe.",
+      "Si necesita recordatorios de clase o expiracion, anadir endpoint que envie SMS/email."
+    ],
+    "do_not_rebuild": [
+      "No rehacer auth ni login",
+      "No recrear tablas members/classes/payments si ya existen",
+      "No reescribir Sidebar.tsx ni AppLayout.tsx desde cero (extender si hace falta)",
+      "No mover landing a /admin (es publica por diseno)"
+    ],
+    "first_build_goal": "Landing personalizada con datos reales del gym + admin funcional con backend conectado y miembros/clases seed visibles.",
+    "completion_checks": [
+      "npm run build pasa sin errores",
+      "/ muestra la landing brutalist personalizada (no placeholder)",
+      "/admin redirige a /login si no hay sesion",
+      "/admin muestra dashboard con datos reales o estado vacio claro",
+      "/admin/checkins permite registrar entradas",
+      "/admin/members permite crear/buscar miembros",
+      "Login funciona y redirige a /admin"
+    ]
+  },
+  "customization_targets": [
+    { "key": "gym_name", "files": ["src/components/landing/Header.tsx", "src/components/landing/Footer.tsx", "index.html"], "description": "Nombre del gym en navbar, footer y title del documento." },
+    { "key": "landing_content", "files": ["src/components/landing/*.tsx"], "description": "Hero, planes, clases, entrenadores, testimonios, FAQ, footer — todo el copy de la landing." },
+    { "key": "plans", "files": ["src/components/landing/Plans.tsx"], "description": "Planes reales del gym con precios (Day pass, Monthly, Annual o los que use)." },
+    { "key": "classes", "files": ["src/components/landing/Classes.tsx"], "description": "Clases reales del gym (HIIT, Yoga, CrossFit, etc.) con duracion e intensidad." },
+    { "key": "trainers", "files": ["src/components/landing/Trainers.tsx"], "description": "Entrenadores reales con foto/initials, nombre y especialidad." },
+    { "key": "contact_info", "files": ["src/components/landing/Footer.tsx", "src/components/landing/CTA.tsx"], "description": "Telefono, email, direccion, horarios." },
+    { "key": "admin_dashboard", "files": ["src/pages/admin/Dashboard.tsx"], "description": "Metricas y vista inicial del admin." },
+    { "key": "theme", "files": ["src/globals.css"], "description": "Paleta y tokens visuales. Por defecto cream + bold red + lime. Cambiar HSL de --primary, --accent y --background para repaleta." }
+  ],
+  "verification_contract": {
+    "commands": ["npm run build"],
+    "manual_checks": [
+      "/ muestra la landing brutalist con secciones del sector fitness.",
+      "/login funciona y redirige a /admin tras login.",
+      "/admin/* esta protegido (redirige a /login sin sesion).",
+      "Sidebar /admin/* nav funciona en todas las rutas.",
+      "Tabla de miembros en /admin/members carga y permite filtrar y crear.",
+      "Ficha de miembro en /admin/members/:id muestra plan, check-ins y pagos.",
+      "/admin/checkins permite registrar accesos.",
+      "/admin/classes permite gestionar clases."
+    ],
+    "agent_checks": [
+      "Si se modifican endpoints, validar con dypai_test_endpoint antes de cerrar.",
+      "Si se anaden tablas, ejecutar SQL real (execute_sql) y refrescar schema.sql.",
+      "Si se anaden rutas privadas, registrarlas dentro del ProtectedRoute en App.tsx y anadirlas al Sidebar.tsx."
+    ]
+  },
+  "required_env_vars": ["VITE_DYPAI_URL"],
+  "required_integrations": [],
+  "preferred_providers": {
+    "frontend": "vite",
+    "auth": "better-auth via DYPAI SDK",
+    "backend": "DYPAI workflows"
+  },
+  "dependencies": [
+    "@dypai-ai/client-sdk",
+    "react-router-dom",
+    "lucide-react",
+    "sonner",
+    "tailwind-merge",
+    "recharts"
+  ],
+  "agent_instructions": "Usa esta plantilla para gimnasios boutique, boxes de CrossFit, estudios de yoga/pilates/HIIT y centros fitness pequenos-medios. Trae landing publica brutalist editorial completa (10 secciones especificas del sector) + panel admin para miembros/clases/check-ins/pagos + backend completo con 6 tablas y 22 endpoints. En el primer build personaliza la landing con el negocio real (nombre, planes reales, clases, entrenadores, ubicacion) y verifica que el admin sigue funcionando con los endpoints existentes. La paleta es cream + bold red (354 78% 50%) + electric lime (78 95% 55%) — estetica boutique con actitud editorial. Auth ya esta resuelto, no rehacer. Reusa los endpoints CRUD existentes (list-members, create-member, checkin-member, etc.). Si el usuario pide algo no cubierto (instructores como entidad propia, metricas corporales, equipo), extiende el backend con tablas y endpoints adicionales, no rehagas lo existente. Si quiere cobros online, anadir kit Stripe. Las rutas privadas viven bajo /admin/*."
+}

@@ -1,0 +1,24 @@
+name: update-settings
+method: POST
+description: Upsert gym settings
+input:
+  type: object
+  properties:
+    business_name:
+      type: string
+    logo_url:
+      type: string
+    contact_email:
+      type: string
+    timezone:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: update
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/update-settings.sql

@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Gym aesthetic tokens (cream + bold red + electric lime) ────── */
+
+@layer base {
+  :root {
+    --background: 35 25% 96%;
+    --foreground: 0 0% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    --primary: 354 78% 50%;
+    --primary-foreground: 35 25% 98%;
+    --primary-light: 354 72% 65%;
+    --primary-dark: 354 80% 38%;
+
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 35 25% 96%;
+
+    --muted: 35 12% 92%;
+    --muted-foreground: 0 0% 38%;
+
+    --accent: 78 95% 55%;
+    --accent-foreground: 0 0% 8%;
+    --accent-light: 78 90% 70%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 88%;
+    --input: 35 15% 92%;
+    --ring: 354 78% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar: 0 0% 8%;
+    --sidebar-foreground: 35 15% 88%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-accent: 354 78% 50%;
+    --sidebar-accent-foreground: 35 25% 98%;
+
+    --shadow-soft: 0 2px 8px -2px hsl(0 0% 0% / 0.08);
+    --shadow-medium: 0 8px 25px -5px hsl(0 0% 0% / 0.12);
+    --shadow-strong: 0 25px 50px -12px hsl(0 0% 0% / 0.25);
+    --shadow-brutal: 6px 6px 0 hsl(var(--secondary));
+
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-dark)));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 6%), hsl(354 78% 25%));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-light)));
+    --gradient-bold: linear-gradient(105deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 50%, hsl(var(--accent)) 50%, hsl(var(--accent)) 100%);
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 35 20% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 35 20% 95%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 35 20% 95%;
+    --primary: 354 78% 58%;
+    --primary-foreground: 0 0% 6%;
+    --primary-light: 354 72% 72%;
+    --primary-dark: 354 80% 45%;
+    --secondary: 35 20% 95%;
+    --secondary-foreground: 0 0% 6%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 35 10% 65%;
+    --accent: 78 95% 60%;
+    --accent-foreground: 0 0% 6%;
+    --accent-light: 78 90% 75%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 35 20% 95%;
+    --border: 0 0% 18%;
+    --input: 0 0% 16%;
+    --ring: 354 78% 58%;
+    --sidebar: 0 0% 4%;
+    --sidebar-foreground: 35 15% 90%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-accent: 354 78% 58%;
+    --sidebar-accent-foreground: 35 20% 95%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+}
+
+@layer components {
+  .btn-hero {
+    @apply bg-primary text-primary-foreground hover:bg-primary-dark transition-all duration-200 transform hover:-translate-y-0.5 shadow-brutal;
+  }
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-accent-light transition-all duration-200;
+  }
+  .btn-outline-bold {
+    @apply border-2 border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background transition-colors duration-200;
+  }
+
+  .section-bold {
+    @apply bg-secondary text-secondary-foreground;
+  }
+
+  .card-brutal {
+    @apply border-2 border-foreground bg-card transition-all duration-200 hover:shadow-brutal hover:-translate-x-0.5 hover:-translate-y-0.5;
+  }
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-medium;
+  }
+
+  .num-badge {
+    @apply font-display text-7xl font-black leading-none tracking-tighter text-primary;
+  }
+}

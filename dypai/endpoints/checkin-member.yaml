@@ -1,0 +1,20 @@
+name: checkin-member
+method: POST
+description: Register a member check-in
+input:
+  type: object
+  required:
+    - member_id
+  properties:
+    member_id:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: insert
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/checkin-member.sql

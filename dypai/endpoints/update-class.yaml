@@ -1,0 +1,30 @@
+name: update-class
+method: PUT
+description: Update an existing class
+input:
+  type: object
+  required:
+    - id
+  properties:
+    id:
+      type: string
+    name:
+      type: string
+    instructor:
+      type: string
+    day:
+      type: string
+    time:
+      type: string
+    capacity:
+      type: integer
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: update
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/update-class.sql

@@ -1,0 +1,20 @@
+name: get-member-checkins
+method: GET
+description: Check-in history for a member
+input:
+  type: object
+  required:
+    - member_id
+  properties:
+    member_id:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: data
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/get-member-checkins.sql

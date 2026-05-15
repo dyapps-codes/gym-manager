@@ -1,0 +1,31 @@
+name: create-class
+method: POST
+description: Create a new class
+input:
+  type: object
+  required:
+    - name
+    - instructor
+    - day
+    - time
+  properties:
+    name:
+      type: string
+    instructor:
+      type: string
+    day:
+      type: string
+    time:
+      type: string
+    capacity:
+      type: integer
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: insert
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/create-class.sql

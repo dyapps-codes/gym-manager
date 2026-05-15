@@ -1,0 +1,45 @@
+name: get-dashboard
+method: GET
+description: Get dashboard metrics, activity, chart, expiring memberships
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: metrics
+      type: dypai_database
+      operation: query
+      query_file: sql/get-dashboard-metrics.sql
+    - id: activity
+      type: dypai_database
+      operation: query
+      query_file: sql/get-dashboard-activity.sql
+    - id: chart
+      type: dypai_database
+      operation: query
+      query_file: sql/get-dashboard-chart.sql
+    - id: expiring
+      type: dypai_database
+      operation: query
+      query_file: sql/get-dashboard-expiring.sql
+    - id: resp
+      type: logic
+      return: true
+      response:
+        activity: ${nodes.activity}
+        expiring: ${nodes.expiring}
+        chart_data: ${nodes.chart}
+        classes_today: ${nodes.metrics[0].classes_today}
+        total_classes: ${nodes.metrics[0].total_classes}
+        total_members: ${nodes.metrics[0].total_members}
+        active_members: ${nodes.metrics[0].active_members}
+      operation: return_response
+  edges:
+    - from: metrics
+      to: activity
+    - from: activity
+      to: chart
+    - from: chart
+      to: expiring
+    - from: expiring
+      to: resp

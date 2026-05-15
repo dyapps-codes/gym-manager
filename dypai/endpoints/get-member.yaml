@@ -1,0 +1,27 @@
+name: get-member
+method: GET
+description: Get a single member with aggregate stats
+input:
+  type: object
+  required:
+    - id
+  properties:
+    id:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: member
+      type: dypai_database
+      operation: query
+      query_file: sql/get-member.sql
+    - id: resp
+      type: logic
+      return: true
+      response: ${nodes.member[0]}
+      operation: return_response
+  edges:
+    - from: member
+      to: resp

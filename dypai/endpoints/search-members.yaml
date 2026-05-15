@@ -1,0 +1,20 @@
+name: search-members
+method: GET
+description: Quick search members by name or email
+input:
+  type: object
+  required:
+    - q
+  properties:
+    q:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: data
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/search-members.sql

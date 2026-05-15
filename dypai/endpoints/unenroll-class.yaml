@@ -1,0 +1,23 @@
+name: unenroll-class
+method: DELETE
+description: Unenroll a member from a class
+input:
+  type: object
+  required:
+    - member_id
+    - class_id
+  properties:
+    member_id:
+      type: string
+    class_id:
+      type: string
+trigger:
+  http_api:
+    auth_mode: jwt
+workflow:
+  nodes:
+    - id: go
+      type: dypai_database
+      return: true
+      operation: query
+      query_file: sql/unenroll-class.sql
